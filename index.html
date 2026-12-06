@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng thông tin điều hành — Ông Trần Văn Dương | Trưởng phòng KTNN</title>
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Inter"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            vrg: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              600: '#157B3E',
+              700: '#106331',
+              800: '#0B4A24',
+              900: '#073318'
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03)',
+            'card-hover': '0 14px 28px -6px rgba(21, 123, 62, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4F7F6;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER VỚI LOGO CHÍNH XÁC & THÔNG TIN TRƯỞNG PHÒNG TRẦN VĂN DƯƠNG -->
+  <header class="bg-[#157B3E] text-white shadow-md border-b border-[#0F5E2E]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+
+        <!-- Logo VRG RUBBER PHUOC HOA KAMPONG THOM (Vector chuẩn xác) -->
+        <div class="flex items-center select-none shrink-0">
+          <svg class="h-16 sm:h-20 w-auto" viewBox="0 0 640 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo VRG Rubber Phuoc Hoa Kampong Thom">
+            <g transform="translate(12, 8)">
+              <path d="M68 6C54 24 49 48 61 70C73 91 103 105 107 133C110 152 101 169 88 182C110 170 127 146 127 118C127 85 100 67 82 46C69 31 66 18 68 6Z" fill="#FFFFFF"/>
+              <path d="M60 0C32 21 15 51 18 84C20 109 40 124 58 140C73 154 79 170 71 185C86 173 95 152 92 130C89 104 64 88 51 67C39 48 45 21 60 0Z" fill="#FFFFFF"/>
+              <path d="M18 96C15 117 24 136 40 151C53 163 62 175 61 188C71 176 73 158 64 143C53 127 31 115 18 96Z" fill="#FFFFFF"/>
+            </g>
+            <text x="158" y="102" fill="#FFFFFF" font-family="'Be Vietnam Pro', 'Inter', Arial, sans-serif" font-weight="800" font-size="63" letter-spacing="1.5">VRG RUBBER</text>
+            <text x="160" y="148" fill="#FFFFFF" font-family="'Be Vietnam Pro', 'Inter', Arial, sans-serif" font-weight="700" font-size="27.8" letter-spacing="0.4">PHUOC HOA KAMPONG THOM</text>
+          </svg>
+        </div>
+
+        <!-- Đường kẻ ngăn cách -->
+        <div class="hidden lg:block h-16 w-px bg-white/25"></div>
+
+        <!-- Tiêu đề & Thẻ định danh Trưởng phòng Trần Văn Dương -->
+        <div class="lg:text-right space-y-1.5">
+          <div class="inline-flex items-center gap-2 bg-black/20 text-emerald-50 px-3.5 py-1 rounded-full border border-white/20 text-xs font-semibold">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-200"></i>
+            <span>Ông Trần Văn Dương — Trưởng phòng Kỹ thuật Nông nghiệp</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white tracking-tight leading-snug">
+            Cổng thông tin số liệu phòng Kỹ thuật Nông nghiệp năm 2026
+          </h1>
+          <p class="text-xs text-emerald-100 font-medium">
+            Công ty TNHH Phát triển Cao su Phước Hòa Kampong Thom
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+
+    <!-- PHẦN 1: 6 Ô THÔNG SỐ CƠ BẢN VƯỜN CÂY (CÓ CHI TIẾT TỪNG Ô) -->
+    <section aria-label="Thông số cơ bản vườn cây">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#157B3E]"></span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-800">
+            Thông Số Cơ Bản Vườn Cây Kinh Doanh
+          </h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-600 bg-white px-3.5 py-1.5 rounded-full border border-slate-200">
+          Nhấn <strong>"Chi tiết"</strong> trên từng ô để xem phân bổ theo 3 Tổ ĐHSX
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+
+        <!-- Ô 1: Diện tích -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
+              <i data-lucide="map" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Diện tích</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">7.664,28 <span class="text-sm font-semibold text-slate-500">ha</span></div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Tổng <strong>415 lô</strong> kinh doanh · Tổ 1: 2.372,99 ha · Tổ 2: 2.701,36 ha · Tổ 3: 2.589,93 ha.
+              </p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400">Phân bổ 12 Đội SX</span>
+            <button onclick="openDetailModal('dienTich')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
+              <span>Xem chi tiết</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô 2: Số cây -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
+              <i data-lucide="trees" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Số cây</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">3.197.810 <span class="text-sm font-semibold text-slate-500">cây</span></div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Cây cạo thực tế trên vườn · Bình quân <strong>7.706 cây/lô</strong> và <strong>670 cây/phần cạo</strong>.
+              </p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400">Kiểm kê vườn cây 2026</span>
+            <button onclick="openDetailModal('soCay')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
+              <span>Xem chi tiết</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô 3: Số phần cạo -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Số phần cạo</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">4.773 <span class="text-sm font-semibold text-slate-500">phần cạo</span></div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Phân chia trên 415 lô · Bình quân <strong>1,61 ha/phần cạo</strong> (11,5 phần cạo/lô).
+              </p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400">Thiết kế phần cạo</span>
+            <button onclick="openDetailModal('phanCao')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
+              <span>Xem chi tiết</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô 4: Mật độ cây/ha -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
+              <i data-lucide="grid-3x3" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Mật độ cây/ha</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">417 <span class="text-sm font-semibold text-slate-500">cây/ha</span></div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Tính trên 7.664,28 ha kinh doanh · Khoảng cách trồng thiết kế chuẩn <strong>6m × 3m</strong> (555 cây/ha).
+              </p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400">Tỷ lệ cây hữu hiệu ~75,2%</span>
+            <button onclick="openDetailModal('matDo')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
+              <span>Xem chi tiết</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô 5: Tỷ lệ giống -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
+              <i data-lucide="pie-chart" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Tỷ lệ giống</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-0.5">PB 260: 43,5%</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                PB 260 chiếm tỷ trọng lớn nhất · Các dòng vô tính còn lại (RRIV, RRIC, VM, GT1...): <strong>56,5%</strong>.
+              </p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400">Cơ cấu dòng vô tính</span>
+            <button onclick="openDetailModal('tyLeGiong')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
+              <span>Xem chi tiết</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô 6: Số lượng giống -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Số lượng giống</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">16 <span class="text-sm font-semibold text-slate-500">dòng vô tính</span></div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Gồm PB 260, RRIV 4, RRIV 1, RRIV 2, RRIV 3, RRIC 121, RRIC 100, VM 515, GT 1, PB 235, PB 255...
+              </p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400">Danh mục 16 giống</span>
+            <button onclick="openDetailModal('soLuongGiong')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
+              <span>Xem chi tiết</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PHẦN 2: 5 Ô BO TRÒN GÓC DẪN ĐẾN GOOGLE SHEETS (4 FILE CHUYÊN MÔN + QUẢN LÝ ĐOÀN VIÊN) -->
+    <section aria-label="Danh sách liên kết Google Sheets">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#157B3E]"></span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-800">
+            Hệ Thống Bảng Tính Quản Lý &amp; Điều Hành
+          </h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">
+          5 Bảng tính trực tuyến
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+
+        <!-- Ô 1: Sản lượng Q4 -->
+        <a
+          href="https://docs.google.com/spreadsheets/d/1CT87EqKFfhnUux2uquuRtcIeXs6ZngkExkCQyNLYobE/edit?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-vrg-200/80 flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
+              Sản lượng Q4
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
+            <span>Mở</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </a>
+
+        <!-- Ô 2: Năng suất vườn cây -->
+        <a
+          href="https://docs.google.com/spreadsheets/d/1YHpvaA7qZQRSkKgoBe5RgQ8zLhdkFcqUzdAdFvBkr8k/edit?usp=drivesdk&ouid=118378096491879266035"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-vrg-200/80 flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
+              Năng suất vườn cây
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
+            <span>Mở</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </a>
+
+        <!-- Ô 3: Kỹ thuật -->
+        <a
+          href="https://docs.google.com/spreadsheets/d/1-ShEPvGvo11T9tGLH5NI8XyyFEHjMQiiwuwonpwR8JM/edit?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-vrg-200/80 flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
+              Kỹ thuật
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
+            <span>Mở</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </a>
+
+        <!-- Ô 4: Theo dõi tiến độ thực hiện -->
+        <a
+          href="https://docs.google.com/spreadsheets/d/1YeA43bCMrhC8AclMdnKUaHOjWOosKyhZoItDoBJjPQs/edit?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-vrg-200/80 flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
+              Theo dõi tiến độ thực hiện
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
+            <span>Mở</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </a>
+
+        <!-- Ô 5: Quản lý đoàn viên -->
+        <a
+          href="https://docs.google.com/spreadsheets/d/1Imx4JClbyUg_yI4ZEDQv-HmYEFyno8txGqH9b8Zgtrg/edit?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4 sm:col-span-2 lg:col-span-2"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-emerald-200/90 flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
+                Quản lý đoàn viên
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5 truncate">Theo dõi danh sách, thẻ đoàn viên và thi đua Công đoàn năm 2026</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
+            <span>Mở file</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span><strong class="text-slate-700">Ông Trần Văn Dương — Trưởng phòng Kỹ thuật Nông nghiệp</strong> · Công ty TNHH Phát triển Cao su Phước Hòa Kampong Thom</span>
+      <span>Năm 2026</span>
+    </div>
+  </footer>
+
+  <!-- MODAL XEM CHI TIẾT TỪNG Ô THÔNG SỐ -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#157B3E]">Chi tiết thông số vườn cây 2026</span>
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900 mt-0.5">Tiêu đề</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="p-2 rounded-full bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-800 border border-slate-200 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-content" class="p-6 text-sm text-slate-700 space-y-4"></div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button onclick="closeDetailModal()" class="px-5 py-2 rounded-full bg-[#157B3E] hover:bg-[#106331] text-white text-xs font-bold cursor-pointer">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DETAIL_DATA = {
+      dienTich: {
+        title: 'Chi tiết Diện tích vườn cây kinh doanh (7.664,28 ha)',
+        description: 'Tổng diện tích vườn cây cao su đưa vào khai thác kinh doanh năm 2026 là 7.664,28 ha trên 415 lô, phân bổ tại 3 Tổ Điều hành Sản xuất (12 Đội sản xuất):',
+        headers: ['Đơn vị quản lý', 'Phạm vi Đội', 'Diện tích (ha)', 'Tỷ trọng (%)'],
+        rows: [
+          ['Tổ ĐHSX 1', 'Đội 1 – Đội 4', '2.372,99 ha', '30,96%'],
+          ['Tổ ĐHSX 2', 'Đội 5 – Đội 8', '2.701,36 ha', '35,25%'],
+          ['Tổ ĐHSX 3', 'Đội 9 – Đội 12', '2.589,93 ha', '33,79%'],
+          ['Toàn Công ty PHK', '415 lô kinh doanh', '7.664,28 ha', '100,00%']
+        ]
+      },
+      soCay: {
+        title: 'Chi tiết Số lượng cây cạo thực tế (3.197.810 cây)',
+        description: 'Tổng hợp số cây cao su hữu hiệu đang khai thác mủ trên toàn bộ 415 lô vườn cây kinh doanh năm 2026:',
+        headers: ['Chỉ tiêu kiểm kê', 'Giá trị thống kê', 'Ghi chú chuyên môn'],
+        rows: [
+          ['Tổng số cây cạo toàn Công ty', '3.197.810 cây', 'Trên diện tích 7.664,28 ha'],
+          ['Bình quân số cây / lô', '7.706 cây/lô', 'Tính trên 415 lô kinh doanh'],
+          ['Bình quân số cây / phần cạo', '670 cây/phần cạo', 'Tính trên 4.773 phần cạo']
+        ]
+      },
+      phanCao: {
+        title: 'Chi tiết Quy mô Phần cạo (4.773 phần cạo)',
+        description: 'Hệ thống phần cạo được thiết kế đồng bộ trên 415 lô nhằm bố trí lao động cạo mủ hợp lý theo chế độ cạo D3/D4:',
+        headers: ['Chỉ tiêu thiết kế', 'Giá trị thống kê', 'Ghi chú chuyên môn'],
+        rows: [
+          ['Tổng số phần cạo toàn Công ty', '4.773 phần cạo', 'Phân bổ tại 3 Tổ ĐHSX (12 Đội)'],
+          ['Diện tích bình quân / phần cạo', '1,61 ha/phần cạo', 'Đảm bảo định mức lao động'],
+          ['Số phần cạo bình quân / lô', '11,5 phần cạo/lô', 'Trung bình trên 415 lô']
+        ]
+      },
+      matDo: {
+        title: 'Chi tiết Mật độ cây cạo trên hecta (417 cây/ha)',
+        description: 'Mật độ cây hữu hiệu thực tế đang khai thác so với mật độ trồng mới thiết kế ban đầu:',
+        headers: ['Chỉ tiêu mật độ', 'Số liệu', 'Đánh giá kỹ thuật'],
+        rows: [
+          ['Mật độ trồng thiết kế (6m × 3m)', '555 cây/ha', 'Quy chuẩn kỹ thuật trồng mới'],
+          ['Mật độ cây cạo thực tế 2026', '417 cây/ha', '3.197.810 cây / 7.664,28 ha'],
+          ['Tỷ lệ cây hữu hiệu còn lại', '75,14%', 'Duy trì ổn định trong chu kỳ khai thác']
+        ]
+      },
+      tyLeGiong: {
+        title: 'Chi tiết Cơ cấu & Tỷ lệ Giống cao su',
+        description: 'Phân bố cơ cấu các dòng vô tính cao su chủ lực đang khai thác kinh doanh tại Công ty:',
+        headers: ['Nhóm giống / Dòng vô tính', 'Tỷ lệ cơ cấu', 'Đặc điểm sinh trưởng'],
+        rows: [
+          ['Giống PB 260', '43,5%', 'Dòng vô tính chủ lực chiếm diện tích lớn nhất'],
+          ['Nhóm giống RRIV (RRIV 1, 2, 3, 4...)', '28,4%', 'Giống chọn tạo Việt Nam, thích nghi tốt'],
+          ['Các giống khác (RRIC, VM, GT1, PB...)', '28,1%', 'Đa dạng hóa cơ cấu vườn cây kinh doanh']
+        ]
+      },
+      soLuongGiong: {
+        title: 'Danh mục 16 Dòng vô tính Cao su Kinh doanh',
+        description: 'Tổng cộng 16 dòng vô tính đang được quản lý và theo dõi trên 415 lô vườn cây kinh doanh của Công ty:',
+        headers: ['Nhóm phân loại', 'Tên các dòng vô tính', 'Số lượng'],
+        rows: [
+          ['Nhóm giống PB', 'PB 260, PB 235, PB 255, PB 311', '4 giống'],
+          ['Nhóm giống RRIV', 'RRIV 1, RRIV 2, RRIV 3, RRIV 4, RRIV 106, RRIV 124', '6 giống'],
+          ['Nhóm giống RRIC, VM & Khác', 'RRIC 100, RRIC 121, VM 515, GT 1, PR 255, BPM 24', '6 giống'],
+          ['Tổng cộng', 'Toàn bộ vườn cây kinh doanh 2026', '16 giống']
+        ]
+      }
+    };
+
+    function openDetailModal(key) {
+      const item = DETAIL_DATA[key];
+      if (!item) return;
+
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-content').innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.description}</p>
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-vrg-50 text-[#0B4A24] border-b border-slate-200">
+                ${item.headers.map(h => `<th class="py-3 px-4 font-bold">${h}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${item.rows.map(row => `
+                <tr class="hover:bg-slate-50">
+                  ${row.map((cell, i) => i === 0
+                    ? `<td class="py-2.5 px-4 font-semibold text-slate-900">${cell}</td>`
+                    : `<td class="py-2.5 px-4 text-slate-600">${cell}</td>`
+                  ).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('detail-modal').addEventListener('click', e => {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDetailModal();
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
