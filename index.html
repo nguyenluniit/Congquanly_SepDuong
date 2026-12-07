@@ -1,527 +1,296 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cổng thông tin điều hành — Ông Trần Văn Dương | Trưởng phòng KTNN</title>
-  <!-- Google Fonts: Be Vietnam Pro & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Be Vietnam Pro"', '"Inter"', 'system-ui', 'sans-serif']
-          },
-          colors: {
-            vrg: {
-              50: '#ECFDF5',
-              100: '#D1FAE5',
-              200: '#A7F3D0',
-              600: '#157B3E',
-              700: '#106331',
-              800: '#0B4A24',
-              900: '#073318'
-            }
-          },
-          boxShadow: {
-            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03)',
-            'card-hover': '0 14px 28px -6px rgba(21, 123, 62, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.05)'
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #F4F7F6;
-      color: #0F172A;
-      -webkit-font-smoothing: antialiased;
-    }
-    .modal-backdrop {
-      backdrop-filter: blur(4px);
-      transition: opacity 0.2s ease;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cổng thông tin – Sếp Trần Văn Dương</title>
+<style>
+:root{--bg:#0f1720;--card:#18232f;--line:#2a3a4a;--tx:#e8eef4;--mut:#8fa3b5;--ac:#3ddc97;--ac2:#4aa3ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#17303a,transparent),var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px;max-width:1100px;margin-inline:auto}
+.top{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:800px){.top{grid-template-columns:1.2fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+#hello{font-size:1.25rem;font-weight:600}
+#sub{color:var(--mut);margin-top:4px;font-size:.9rem}
+#clock{font-size:3rem;font-weight:700;letter-spacing:2px;margin:10px 0 2px;font-variant-numeric:tabular-nums;color:var(--ac)}
+.lg{display:inline-block;background:#fff;border-radius:14px;padding:6px 14px;margin-bottom:12px}.lg img{display:block;height:46px;width:auto}
+.qt{margin-top:10px;padding:10px 12px;border-left:3px solid var(--ac);background:#0f1720;border-radius:0 12px 12px 0;font-style:italic;font-size:.92rem;line-height:1.4}
+.dates{display:grid;gap:6px;margin-top:8px;font-size:.95rem}
+.dates b{color:var(--ac2)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:600}
+.cal-h button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--tx);font-size:1rem;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grid .d{font-size:.7rem;color:var(--mut);padding:2px 0}
+.grid .c{padding:4px 0;border-radius:10px;font-size:.9rem;line-height:1.1}
+.grid .c small{display:block;font-size:.62rem;color:var(--mut)}
+.grid .c.m1 small{color:#ffb454}
+.grid .c.today{background:var(--ac);color:#06281a}
+.grid .c.today small{color:#06281a}
+.grid .c.sun{color:#ff7a7a}
+.btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0}
+.rb{display:flex;align-items:center;gap:10px;padding:10px 12px;text-decoration:none;color:var(--tx);background:linear-gradient(145deg,#233647,#14202b);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 10px #0005;transition:.2s;min-width:0}
+.rb:hover,.rb:active{border-color:var(--ac);transform:translateY(-2px)}
+.rb i{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#0f1720;font-style:normal;font-size:1.2rem}
+.rb span{min-width:0;display:block}
+.rb b{display:block;font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb small{display:block;font-size:.65rem;color:var(--ac2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 10px}
+.sec h2{font-size:1rem;margin:0}
+#stat{font-size:.8rem;color:var(--mut)}
+#rf{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem}
+.data{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:800px){.data{grid-template-columns:1fr 1fr}}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dh a{color:var(--ac2);text-decoration:none;font-size:.8rem;white-space:nowrap}
+.dh b{font-size:.95rem}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.kt{background:#0f1720;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.kt small{display:block;color:var(--mut);font-size:.68rem;line-height:1.2}
+.kt b{display:block;font-size:1.25rem;margin-top:3px;color:var(--ac);font-variant-numeric:tabular-nums}
+.kt.bad b{color:#ff7a7a}
+.bar{height:5px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac))}
+.bl{margin-top:10px}.bl h3{font-size:.8rem;margin:0 0 6px;color:var(--mut);font-weight:600}
+.br{display:grid;grid-template-columns:minmax(90px,1.2fr) 2fr 46px;gap:8px;align-items:center;font-size:.74rem;margin:5px 0}
+.br span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.br em{font-style:normal;text-align:right;color:var(--ac)}
+.br .bar{margin:0;height:8px}
+.tp{display:flex;align-items:center;gap:8px;font-size:.85rem;margin:5px 0}
+.tp b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#06281a;display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.tp span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tp em{font-style:normal;color:var(--ac)}
+.kt u{display:block;text-decoration:none;color:var(--ac2);font-size:.68rem;margin-top:2px}
+.nt{margin-top:8px;font-size:.76rem;color:var(--mut);line-height:1.35}
+.err{color:#ffb454;font-size:.82rem;padding:8px}
+.ok{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:6px}
+.bad{background:#ff7a7a}
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- HEADER VỚI LOGO CHÍNH XÁC & THÔNG TIN TRƯỞNG PHÒNG TRẦN VĂN DƯƠNG -->
-  <header class="bg-[#157B3E] text-white shadow-md border-b border-[#0F5E2E]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-
-        <!-- Logo VRG RUBBER PHUOC HOA KAMPONG THOM (Vector chuẩn xác) -->
-        <div class="flex items-center select-none shrink-0">
-          <svg class="h-16 sm:h-20 w-auto" viewBox="0 0 640 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo VRG Rubber Phuoc Hoa Kampong Thom">
-            <g transform="translate(12, 8)">
-              <path d="M68 6C54 24 49 48 61 70C73 91 103 105 107 133C110 152 101 169 88 182C110 170 127 146 127 118C127 85 100 67 82 46C69 31 66 18 68 6Z" fill="#FFFFFF"/>
-              <path d="M60 0C32 21 15 51 18 84C20 109 40 124 58 140C73 154 79 170 71 185C86 173 95 152 92 130C89 104 64 88 51 67C39 48 45 21 60 0Z" fill="#FFFFFF"/>
-              <path d="M18 96C15 117 24 136 40 151C53 163 62 175 61 188C71 176 73 158 64 143C53 127 31 115 18 96Z" fill="#FFFFFF"/>
-            </g>
-            <text x="158" y="102" fill="#FFFFFF" font-family="'Be Vietnam Pro', 'Inter', Arial, sans-serif" font-weight="800" font-size="63" letter-spacing="1.5">VRG RUBBER</text>
-            <text x="160" y="148" fill="#FFFFFF" font-family="'Be Vietnam Pro', 'Inter', Arial, sans-serif" font-weight="700" font-size="27.8" letter-spacing="0.4">PHUOC HOA KAMPONG THOM</text>
-          </svg>
-        </div>
-
-        <!-- Đường kẻ ngăn cách -->
-        <div class="hidden lg:block h-16 w-px bg-white/25"></div>
-
-        <!-- Tiêu đề & Thẻ định danh Trưởng phòng Trần Văn Dương -->
-        <div class="lg:text-right space-y-1.5">
-          <div class="inline-flex items-center gap-2 bg-black/20 text-emerald-50 px-3.5 py-1 rounded-full border border-white/20 text-xs font-semibold">
-            <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-200"></i>
-            <span>Ông Trần Văn Dương — Trưởng phòng Kỹ thuật Nông nghiệp</span>
-          </div>
-          <h1 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white tracking-tight leading-snug">
-            Cổng thông tin số liệu phòng Kỹ thuật Nông nghiệp năm 2026
-          </h1>
-          <p class="text-xs text-emerald-100 font-medium">
-            Công ty TNHH Phát triển Cao su Phước Hòa Kampong Thom
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </header>
-
-  <!-- NỘI DUNG CHÍNH -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
-
-    <!-- PHẦN 1: 6 Ô THÔNG SỐ CƠ BẢN VƯỜN CÂY (CÓ CHI TIẾT TỪNG Ô) -->
-    <section aria-label="Thông số cơ bản vườn cây">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#157B3E]"></span>
-          <h2 class="text-base sm:text-lg font-bold text-slate-800">
-            Thông Số Cơ Bản Vườn Cây Kinh Doanh
-          </h2>
-        </div>
-        <span class="text-xs font-semibold text-slate-600 bg-white px-3.5 py-1.5 rounded-full border border-slate-200">
-          Nhấn <strong>"Chi tiết"</strong> trên từng ô để xem phân bổ theo 3 Tổ ĐHSX
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-
-        <!-- Ô 1: Diện tích -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
-              <i data-lucide="map" class="w-6 h-6"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Diện tích</div>
-              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">7.664,28 <span class="text-sm font-semibold text-slate-500">ha</span></div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Tổng <strong>415 lô</strong> kinh doanh · Tổ 1: 2.372,99 ha · Tổ 2: 2.701,36 ha · Tổ 3: 2.589,93 ha.
-              </p>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[11px] font-medium text-slate-400">Phân bổ 12 Đội SX</span>
-            <button onclick="openDetailModal('dienTich')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
-              <span>Xem chi tiết</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Ô 2: Số cây -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
-              <i data-lucide="trees" class="w-6 h-6"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Số cây</div>
-              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">3.197.810 <span class="text-sm font-semibold text-slate-500">cây</span></div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Cây cạo thực tế trên vườn · Bình quân <strong>7.706 cây/lô</strong> và <strong>670 cây/phần cạo</strong>.
-              </p>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[11px] font-medium text-slate-400">Kiểm kê vườn cây 2026</span>
-            <button onclick="openDetailModal('soCay')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
-              <span>Xem chi tiết</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Ô 3: Số phần cạo -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
-              <i data-lucide="layers" class="w-6 h-6"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Số phần cạo</div>
-              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">4.773 <span class="text-sm font-semibold text-slate-500">phần cạo</span></div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Phân chia trên 415 lô · Bình quân <strong>1,61 ha/phần cạo</strong> (11,5 phần cạo/lô).
-              </p>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[11px] font-medium text-slate-400">Thiết kế phần cạo</span>
-            <button onclick="openDetailModal('phanCao')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
-              <span>Xem chi tiết</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Ô 4: Mật độ cây/ha -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
-              <i data-lucide="grid-3x3" class="w-6 h-6"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Mật độ cây/ha</div>
-              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">417 <span class="text-sm font-semibold text-slate-500">cây/ha</span></div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Tính trên 7.664,28 ha kinh doanh · Khoảng cách trồng thiết kế chuẩn <strong>6m × 3m</strong> (555 cây/ha).
-              </p>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[11px] font-medium text-slate-400">Tỷ lệ cây hữu hiệu ~75,2%</span>
-            <button onclick="openDetailModal('matDo')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
-              <span>Xem chi tiết</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Ô 5: Tỷ lệ giống -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
-              <i data-lucide="pie-chart" class="w-6 h-6"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Tỷ lệ giống</div>
-              <div class="text-xl font-extrabold text-slate-900 mt-0.5">PB 260: 43,5%</div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                PB 260 chiếm tỷ trọng lớn nhất · Các dòng vô tính còn lại (RRIV, RRIC, VM, GT1...): <strong>56,5%</strong>.
-              </p>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[11px] font-medium text-slate-400">Cơ cấu dòng vô tính</span>
-            <button onclick="openDetailModal('tyLeGiong')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
-              <span>Xem chi tiết</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Ô 6: Số lượng giống -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-5 shadow-soft transition-all flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 text-[#157B3E] border border-vrg-200/80 flex items-center justify-center shrink-0">
-              <i data-lucide="sprout" class="w-6 h-6"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Số lượng giống</div>
-              <div class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">16 <span class="text-sm font-semibold text-slate-500">dòng vô tính</span></div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Gồm PB 260, RRIV 4, RRIV 1, RRIV 2, RRIV 3, RRIC 121, RRIC 100, VM 515, GT 1, PB 235, PB 255...
-              </p>
-            </div>
-          </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[11px] font-medium text-slate-400">Danh mục 16 giống</span>
-            <button onclick="openDetailModal('soLuongGiong')" class="inline-flex items-center gap-1 text-xs font-bold text-[#157B3E] hover:underline cursor-pointer">
-              <span>Xem chi tiết</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PHẦN 2: 5 Ô BO TRÒN GÓC DẪN ĐẾN GOOGLE SHEETS (4 FILE CHUYÊN MÔN + QUẢN LÝ ĐOÀN VIÊN) -->
-    <section aria-label="Danh sách liên kết Google Sheets">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#157B3E]"></span>
-          <h2 class="text-base sm:text-lg font-bold text-slate-800">
-            Hệ Thống Bảng Tính Quản Lý &amp; Điều Hành
-          </h2>
-        </div>
-        <span class="text-xs font-semibold text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">
-          5 Bảng tính trực tuyến
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-
-        <!-- Ô 1: Sản lượng Q4 -->
-        <a
-          href="https://docs.google.com/spreadsheets/d/1CT87EqKFfhnUux2uquuRtcIeXs6ZngkExkCQyNLYobE/edit?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4"
-        >
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-vrg-200/80 flex items-center justify-center shrink-0 transition-colors">
-              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
-              Sản lượng Q4
-            </h3>
-          </div>
-          <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
-            <span>Mở</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </span>
-        </a>
-
-        <!-- Ô 2: Năng suất vườn cây -->
-        <a
-          href="https://docs.google.com/spreadsheets/d/1YHpvaA7qZQRSkKgoBe5RgQ8zLhdkFcqUzdAdFvBkr8k/edit?usp=drivesdk&ouid=118378096491879266035"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4"
-        >
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-vrg-200/80 flex items-center justify-center shrink-0 transition-colors">
-              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
-              Năng suất vườn cây
-            </h3>
-          </div>
-          <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
-            <span>Mở</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </span>
-        </a>
-
-        <!-- Ô 3: Kỹ thuật -->
-        <a
-          href="https://docs.google.com/spreadsheets/d/1-ShEPvGvo11T9tGLH5NI8XyyFEHjMQiiwuwonpwR8JM/edit?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4"
-        >
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-vrg-200/80 flex items-center justify-center shrink-0 transition-colors">
-              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
-              Kỹ thuật
-            </h3>
-          </div>
-          <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
-            <span>Mở</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </span>
-        </a>
-
-        <!-- Ô 4: Theo dõi tiến độ thực hiện -->
-        <a
-          href="https://docs.google.com/spreadsheets/d/1YeA43bCMrhC8AclMdnKUaHOjWOosKyhZoItDoBJjPQs/edit?usp=drive_link"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4"
-        >
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-vrg-200/80 flex items-center justify-center shrink-0 transition-colors">
-              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
-              Theo dõi tiến độ thực hiện
-            </h3>
-          </div>
-          <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
-            <span>Mở</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </span>
-        </a>
-
-        <!-- Ô 5: Quản lý đoàn viên -->
-        <a
-          href="https://docs.google.com/spreadsheets/d/1Imx4JClbyUg_yI4ZEDQv-HmYEFyno8txGqH9b8Zgtrg/edit?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group bg-white rounded-3xl border border-slate-200/90 hover:border-[#157B3E] p-6 shadow-soft hover:shadow-card-hover transition-all flex items-center justify-between gap-4 sm:col-span-2 lg:col-span-2"
-        >
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white border border-emerald-200/90 flex items-center justify-center shrink-0 transition-colors">
-              <i data-lucide="users" class="w-6 h-6"></i>
-            </div>
-            <div class="min-w-0">
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#157B3E] transition-colors leading-snug">
-                Quản lý đoàn viên
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5 truncate">Theo dõi danh sách, thẻ đoàn viên và thi đua Công đoàn năm 2026</p>
-            </div>
-          </div>
-          <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-vrg-50 group-hover:bg-[#157B3E] text-[#157B3E] group-hover:text-white text-xs font-bold shrink-0 transition-colors">
-            <span>Mở file</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </span>
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span><strong class="text-slate-700">Ông Trần Văn Dương — Trưởng phòng Kỹ thuật Nông nghiệp</strong> · Công ty TNHH Phát triển Cao su Phước Hòa Kampong Thom</span>
-      <span>Năm 2026</span>
-    </div>
-  </footer>
-
-  <!-- MODAL XEM CHI TIẾT TỪNG Ô THÔNG SỐ -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#157B3E]">Chi tiết thông số vườn cây 2026</span>
-          <h3 id="modal-title" class="text-lg font-bold text-slate-900 mt-0.5">Tiêu đề</h3>
-        </div>
-        <button onclick="closeDetailModal()" class="p-2 rounded-full bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-800 border border-slate-200 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div id="modal-content" class="p-6 text-sm text-slate-700 space-y-4"></div>
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button onclick="closeDetailModal()" class="px-5 py-2 rounded-full bg-[#157B3E] hover:bg-[#106331] text-white text-xs font-bold cursor-pointer">
-          Đóng
-        </button>
-      </div>
+<div class="top">
+  <div class="card">
+    <div class="lg"><img alt="VRG Rubber – Phước Hòa Kampong Thom" src="data:image/jpeg;base64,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uXOJ2AXRfTfE48K0wtGOsA8pBADM4ffSO85595Kjw4bly+hT6Bjud7sfiJlQVVRVXTPaBERANlTZVRANk2REBTZV7kRAEREATZEQBNkRAEREATZEQBERANk2REAREQBERANkREA2TZEQBNgiICm2wTbkqogCIiAIiIBsm3NEQDbkiIgCIiAJsiIBtyTZEQDZNkRANkREBTZNlVEA2CIiAIiIAiIgCoVVUKA0I7QGPtsGvd4bFHwwVvBWs2Gw88ed/SBWQdluyvuOtbrmWExW2jkkLu4Of5jfrd7lfu1zRsizTH69oAdNRyRuP8F4I/rFSH2XMPfYtLpshqouCpvMvlGbjmIW8me88R9oXOhXu88lTib6k0l2T2Svm92jsOnF7u8ruFtNRSyb+nhO307LmwSXOLnHck7lbodqbKm2jSWKwRS7VF3nbHwg8zEw8Tvp4R7VqNjGNXTLcro8es8JlqqqQNby5MHe53gAOaxly5TUUa9esdt8aYd2v/ZL3Zm0+dkefHK7hBvbrQd4+IcpJyPNH8kc/Xst0QsbwXD7dguDUOOW1u7Kdn3SXbnLIebnn1lZIFcprVcdHoOnYixaVD39yqIimL4REQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAVCqogNdtesRqc/1lwnFqQHaSKaWpkA/YoA5vE4+7YekqfaCiprXaae30kTYaemjbFGxvRrWjYfQjbXQsvcl3EDTWPibAZT1DASeEeA3JKjnWvOKrHcPGP4/HJU5Let6WhpoBxSAHk6TbwAPXxKi0obkU3XDHc7n5Zq/rjl1RqLrdJRWhr6uno3i30UUQ4jI7fziB6XfQAtktDdIIdO8d+M7qxkmQVrB5d3UU7OojafrPeV4NEdDKbA6duQ5G2KqyKZu7R8ptID1a097vF3uU3ABRU1Pk7J+WUsDAfN5N/zP+AOiqiK0dkIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCsdHi1rpsoqsjliFTdageT+FSjd0UY6Rs+a31dT1V8RYa2YcU/JQAgdVVEWTIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREB//2Q=="></div>
+    <div id="hello"></div>
+    <div id="sub"></div>
+    <div id="qt" class="qt"></div>
+    <div id="clock">--:--:--</div>
+    <div class="dates">
+      <div>🗓 Dương lịch: <b id="solar"></b></div>
+      <div>🌙 Âm lịch: <b id="lunar"></b></div>
+      <div>📅 Ngày <span id="dcc"></span> · Năm <span id="ycc"></span></div>
     </div>
   </div>
+  <div class="card">
+    <div class="cal-h"><button id="pm">‹</button><span id="mt"></span><button id="nm">›</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
 
-  <script>
-    const DETAIL_DATA = {
-      dienTich: {
-        title: 'Chi tiết Diện tích vườn cây kinh doanh (7.664,28 ha)',
-        description: 'Tổng diện tích vườn cây cao su đưa vào khai thác kinh doanh năm 2026 là 7.664,28 ha trên 415 lô, phân bổ tại 3 Tổ Điều hành Sản xuất (12 Đội sản xuất):',
-        headers: ['Đơn vị quản lý', 'Phạm vi Đội', 'Diện tích (ha)', 'Tỷ trọng (%)'],
-        rows: [
-          ['Tổ ĐHSX 1', 'Đội 1 – Đội 4', '2.372,99 ha', '30,96%'],
-          ['Tổ ĐHSX 2', 'Đội 5 – Đội 8', '2.701,36 ha', '35,25%'],
-          ['Tổ ĐHSX 3', 'Đội 9 – Đội 12', '2.589,93 ha', '33,79%'],
-          ['Toàn Công ty PHK', '415 lô kinh doanh', '7.664,28 ha', '100,00%']
-        ]
-      },
-      soCay: {
-        title: 'Chi tiết Số lượng cây cạo thực tế (3.197.810 cây)',
-        description: 'Tổng hợp số cây cao su hữu hiệu đang khai thác mủ trên toàn bộ 415 lô vườn cây kinh doanh năm 2026:',
-        headers: ['Chỉ tiêu kiểm kê', 'Giá trị thống kê', 'Ghi chú chuyên môn'],
-        rows: [
-          ['Tổng số cây cạo toàn Công ty', '3.197.810 cây', 'Trên diện tích 7.664,28 ha'],
-          ['Bình quân số cây / lô', '7.706 cây/lô', 'Tính trên 415 lô kinh doanh'],
-          ['Bình quân số cây / phần cạo', '670 cây/phần cạo', 'Tính trên 4.773 phần cạo']
-        ]
-      },
-      phanCao: {
-        title: 'Chi tiết Quy mô Phần cạo (4.773 phần cạo)',
-        description: 'Hệ thống phần cạo được thiết kế đồng bộ trên 415 lô nhằm bố trí lao động cạo mủ hợp lý theo chế độ cạo D3/D4:',
-        headers: ['Chỉ tiêu thiết kế', 'Giá trị thống kê', 'Ghi chú chuyên môn'],
-        rows: [
-          ['Tổng số phần cạo toàn Công ty', '4.773 phần cạo', 'Phân bổ tại 3 Tổ ĐHSX (12 Đội)'],
-          ['Diện tích bình quân / phần cạo', '1,61 ha/phần cạo', 'Đảm bảo định mức lao động'],
-          ['Số phần cạo bình quân / lô', '11,5 phần cạo/lô', 'Trung bình trên 415 lô']
-        ]
-      },
-      matDo: {
-        title: 'Chi tiết Mật độ cây cạo trên hecta (417 cây/ha)',
-        description: 'Mật độ cây hữu hiệu thực tế đang khai thác so với mật độ trồng mới thiết kế ban đầu:',
-        headers: ['Chỉ tiêu mật độ', 'Số liệu', 'Đánh giá kỹ thuật'],
-        rows: [
-          ['Mật độ trồng thiết kế (6m × 3m)', '555 cây/ha', 'Quy chuẩn kỹ thuật trồng mới'],
-          ['Mật độ cây cạo thực tế 2026', '417 cây/ha', '3.197.810 cây / 7.664,28 ha'],
-          ['Tỷ lệ cây hữu hiệu còn lại', '75,14%', 'Duy trì ổn định trong chu kỳ khai thác']
-        ]
-      },
-      tyLeGiong: {
-        title: 'Chi tiết Cơ cấu & Tỷ lệ Giống cao su',
-        description: 'Phân bố cơ cấu các dòng vô tính cao su chủ lực đang khai thác kinh doanh tại Công ty:',
-        headers: ['Nhóm giống / Dòng vô tính', 'Tỷ lệ cơ cấu', 'Đặc điểm sinh trưởng'],
-        rows: [
-          ['Giống PB 260', '43,5%', 'Dòng vô tính chủ lực chiếm diện tích lớn nhất'],
-          ['Nhóm giống RRIV (RRIV 1, 2, 3, 4...)', '28,4%', 'Giống chọn tạo Việt Nam, thích nghi tốt'],
-          ['Các giống khác (RRIC, VM, GT1, PB...)', '28,1%', 'Đa dạng hóa cơ cấu vườn cây kinh doanh']
-        ]
-      },
-      soLuongGiong: {
-        title: 'Danh mục 16 Dòng vô tính Cao su Kinh doanh',
-        description: 'Tổng cộng 16 dòng vô tính đang được quản lý và theo dõi trên 415 lô vườn cây kinh doanh của Công ty:',
-        headers: ['Nhóm phân loại', 'Tên các dòng vô tính', 'Số lượng'],
-        rows: [
-          ['Nhóm giống PB', 'PB 260, PB 235, PB 255, PB 311', '4 giống'],
-          ['Nhóm giống RRIV', 'RRIV 1, RRIV 2, RRIV 3, RRIV 4, RRIV 106, RRIV 124', '6 giống'],
-          ['Nhóm giống RRIC, VM & Khác', 'RRIC 100, RRIC 121, VM 515, GT 1, PR 255, BPM 24', '6 giống'],
-          ['Tổng cộng', 'Toàn bộ vườn cây kinh doanh 2026', '16 giống']
-        ]
-      }
-    };
+<div class="btns" id="btns"></div>
 
-    function openDetailModal(key) {
-      const item = DETAIL_DATA[key];
-      if (!item) return;
+<div class="sec"><h2>📊 Số liệu trọng tâm</h2><div><span id="stat"></span> <button id="rf" title="Làm mới">⟳</button></div></div>
+<div class="data" id="data"></div>
 
-      document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-content').innerHTML = `
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.description}</p>
-        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-vrg-50 text-[#0B4A24] border-b border-slate-200">
-                ${item.headers.map(h => `<th class="py-3 px-4 font-bold">${h}</th>`).join('')}
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              ${item.rows.map(row => `
-                <tr class="hover:bg-slate-50">
-                  ${row.map((cell, i) => i === 0
-                    ? `<td class="py-2.5 px-4 font-semibold text-slate-900">${cell}</td>`
-                    : `<td class="py-2.5 px-4 text-slate-600">${cell}</td>`
-                  ).join('')}
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
+<script>
+(function(){
+/* ============ CẤU HÌNH — CHỈ SỬA PHẦN NÀY ============ */
+const CFG = {
+  name: "Sếp Dương",      // tên dùng trong lời chào
+  title: "Trưởng phòng Kỹ thuật Nông nghiệp · Chủ tịch Công đoàn",
+  refreshSec: 120,          // tự cập nhật số liệu mỗi N giây
+  tz: 7                    // múi giờ (Campuchia/Việt Nam = 7)
+};
+// id = đoạn giữa /d/ và /edit. gid = số sau gid= (tab cần đọc). Mỗi chỉ số trong k có thể có g = gid tab khác.
+// Kiểu chỉ số: {l:nhãn, d:"down"|"right"|"self"|"join"} · {row:"tên dòng",c:cột} · {ext:"max"|"min",rx,nc,c}
+//   {agg:"min"|"max",rx,c,fc,ex:[...]} · {bars:1,nc,c,need} · {top:3,nc,c} · re = regex lấy số trong câu chữ
+const SHEETS = [
+  {name:"Năng suất vườn cây", icon:"📈", id:"1YHpvaA7qZQRSkKgoBe5RgQ8zLhdkFcqUzdAdFvBkr8k", gid:"608511620", k:[
+    {row:"NT 1",c:8,t:"NS Tổ 1 (kg/ha)"},
+    {row:"NT 2",c:8,t:"NS Tổ 2 (kg/ha)"},
+    {row:"NT 3",c:8,t:"NS Tổ 3 (kg/ha)"},
+    {row:"TỔNG CÔNG TY",c:8,t:"NS toàn công ty (kg/ha)"},
+    {ext:"max",rx:"^Đội \\d+$",nc:1,c:8,t:"Đội cao nhất (kg/ha)"},
+    {ext:"min",rx:"^Đội \\d+$",nc:1,c:8,t:"Đội thấp nhất (kg/ha)"},
+    {l:"Số liệu:",sw:1,d:"self",note:1}]},
+  {name:"Kỹ thuật cạo", icon:"🌿", id:"1-ShEPvGvo11T9tGLH5NI8XyyFEHjMQiiwuwonpwR8JM", gid:"2054664885", k:[
+    {l:"Xuất sắc",at:[14,0],d:"down",t:"Xuất sắc",pct:1},
+    {l:"Giỏi",at:[14,4],d:"down",t:"Giỏi",pct:1},
+    {l:"Khá",at:[14,8],d:"down",t:"Khá",pct:1},
+    {l:"Trung bình",at:[14,12],d:"down",t:"Trung bình",pct:1},
+    {l:"Yếu",at:[14,16],d:"down",t:"Yếu",pct:1},
+    {l:"BQ vết phạm/cây",at:[10,4],d:"down",t:"Tỷ lệ vết phạm (vết/cây)"},
+    {l:"Lệch miệng cạo",at:[10,12],d:"down",t:"Lệch miệng cạo"},
+    {l:"Góc không vuông",at:[10,8],d:"down",t:"Góc không vuông"},
+    {l:"Đang xem:",sw:1,d:"self",note:1}]},
+  {name:"Thi đua sản lượng Q4", icon:"🏆", id:"1CT87EqKFfhnUux2uquuRtcIeXs6ZngkExkCQyNLYobE", gid:"1618015065", k:[
+    {l:"ĐÃ THỰC HIỆN LŨY KẾ CẢ NĂM (TẤN)",at:[5,3],d:"down",t:"Sản lượng lũy kế (tấn)"},
+    {l:"% HOÀN THÀNH KH NĂM",at:[5,7],d:"down",t:"% so với kế hoạch",pct:1},
+    {ext:"max",rx:"^Đội \\d+$",nc:1,c:4,t:"Đội cao nhất (% KH)"},
+    {ext:"min",rx:"^Đội \\d+$",nc:1,c:4,t:"Đội thấp nhất (% KH)"},
+    {l:"Số liệu đến ngày",sw:1,d:"self",note:1}]},
+  {name:"Tiến độ vườn cây 2027", icon:"📋", id:"1YeA43bCMrhC8AclMdnKUaHOjWOosKyhZoItDoBJjPQs", gid:"2021205757", k:[
+    {l:"TIẾN ĐỘ BÌNH QUÂN CÁC CÔNG VIỆC",d:"right",t:"Tiến độ bình quân",pct:1},
+    {l:"Số liệu ghi nhận đến ngày:",d:"right",t:"Số liệu đến ngày"},
+    {bars:1,nc:1,c:6,need:2,t:"Tỷ lệ thực hiện các công việc"}]},
+  {name:"Đoàn viên Công đoàn", icon:"👥", id:"1Imx4JClbyUg_yI4ZEDQv-HmYEFyno8txGqH9b8Zgtrg", gid:"913240027", k:[
+    {l:"Tổng số",at:[4,5],d:"right",t:"Tổng đoàn viên"},
+    {l:"Nữ",at:[6,5],d:"right",t:"Nữ"},
+    {l:"Đảng viên",at:[8,5],d:"right",t:"Đảng viên"},
+    {agg:"min",g:"648829051",rx:"^DV\\d+",c:4,fc:22,ex:["Đã chuyển đi","Đã nghỉ"],t:"Tuổi nhỏ nhất"},
+    {agg:"max",g:"648829051",rx:"^DV\\d+",c:4,fc:22,ex:["Đã chuyển đi","Đã nghỉ"],t:"Tuổi lớn nhất"}]}
+];
+/* ======================================================= */
 
-      const modal = document.getElementById('detail-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+const $=id=>document.getElementById(id), p2=n=>String(n).padStart(2,"0");
+const TH=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
 
-    function closeDetailModal() {
-      const modal = document.getElementById('detail-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+/* ---------- Âm lịch (thuật toán Hồ Ngọc Đức) ---------- */
+const INT=Math.floor,PI=Math.PI;
+function jd(d,m,y){let a=INT((14-m)/12),Y=y+4800-a,M=m+12*a-3;let j=d+INT((153*M+2)/5)+365*Y+INT(Y/4)-INT(Y/100)+INT(Y/400)-32045;if(j<2299161)j=d+INT((153*M+2)/5)+365*Y+INT(Y/4)-32083;return j}
+function newMoon(k,tz){let T=k/1236.85,T2=T*T,T3=T2*T,r=PI/180;let J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3+0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*r);
+let M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3,s=Math.sin;
+let C=(0.1734-0.000393*T)*s(M*r)+0.0021*s(2*r*M)-0.4068*s(Mp*r)+0.0161*s(r*2*Mp)-0.0004*s(r*3*Mp)+0.0104*s(r*2*F)-0.0051*s(r*(M+Mp))-0.0074*s(r*(M-Mp))+0.0004*s(r*(2*F+M))-0.0004*s(r*(2*F-M))-0.0006*s(r*(2*F+Mp))+0.0010*s(r*(2*F-Mp))+0.0005*s(r*(2*Mp+M));
+let dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return INT(J+C-dt+0.5+tz/24)}
+function sunLong(j,tz){let T=(j-2451545.5-tz/24)/36525,T2=T*T,r=PI/180,M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;
+let D=(1.914600-0.004817*T-0.000014*T2)*Math.sin(r*M)+(0.019993-0.000101*T)*Math.sin(r*2*M)+0.000290*Math.sin(r*3*M);let L=(L0+D)*r;L-=PI*2*INT(L/(PI*2));return INT(L/PI*6)}
+function m11(y,tz){let off=jd(31,12,y)-2415021,k=INT(off/29.530588853),nm=newMoon(k,tz);if(sunLong(nm,tz)>=9)nm=newMoon(k-1,tz);return nm}
+function leapOff(a,tz){let k=INT((a-2415021.076998695)/29.530588853+0.5),last,i=1,arc=sunLong(newMoon(k+i,tz),tz);do{last=arc;i++;arc=sunLong(newMoon(k+i,tz),tz)}while(arc!=last&&i<14);return i-1}
+function lunar(d,m,y,tz=CFG.tz){let dn=jd(d,m,y),k=INT((dn-2415021.076998695)/29.530588853),ms=newMoon(k+1,tz);if(ms>dn)ms=newMoon(k,tz);
+let a=m11(y,tz),b=a,ly;if(a>=ms){ly=y;a=m11(y-1,tz)}else{ly=y+1;b=m11(y+1,tz)}
+let ld=dn-ms+1,diff=INT((ms-a)/29),leap=0,lm=diff+11;
+if(b-a>365){let lo=leapOff(a,tz);if(diff>=lo){lm=diff+10;if(diff==lo)leap=1}}
+if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return{d:ld,m:lm,y:ly,leap}}
+const CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"],CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+const yearCC=y=>CAN[(y+6)%10]+" "+CHI[(y+8)%12], dayCC=j=>CAN[(j+9)%10]+" "+CHI[(j+1)%12];
 
-    document.getElementById('detail-modal').addEventListener('click', e => {
-      if (e.target.id === 'detail-modal') closeDetailModal();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeDetailModal();
-    });
+const QUOTES=["Có công mài sắt, có ngày nên kim.", "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.", "Có chí thì nên.", "Thất bại là mẹ thành công.", "Đi một ngày đàng, học một sàng khôn.", "Học ăn, học nói, học gói, học mở.", "Uống nước nhớ nguồn.", "Lá lành đùm lá rách.", "Thương người như thể thương thân.", "Gần mực thì đen, gần đèn thì sáng.", "Ăn quả nhớ kẻ trồng cây.", "Nước chảy đá mòn.", "Kiến tha lâu đầy tổ.", "Đoàn kết là sức mạnh.", "Có làm thì mới có ăn.", "Chậm mà chắc còn hơn nhanh mà hỏng.", "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau.", "Một điều nhịn, chín điều lành.", "Thuận vợ thuận chồng, tát biển Đông cũng cạn.", "Tốt gỗ hơn tốt nước sơn.", "Chuyện hôm nay chớ để ngày mai.", "Mỗi ngày tiến bộ một chút, một năm sẽ khác xa.", "Bắt đầu là đã đi được nửa đường.", "Làm việc có kế hoạch là đã thành công một nửa.", "Sức khỏe là tài sản quý nhất, hãy giữ gìn từng ngày.", "An toàn là trên hết, về nhà bình an là thành công lớn nhất.", "Gieo hạt hôm nay, hái quả ngày mai.", "Biết đủ là đủ, biết ơn là giàu.", "Hãy làm điều nhỏ bằng tình yêu lớn.", "Tử tế không tốn kém gì, nhưng giá trị rất lớn.", "Người biết lắng nghe sẽ học được nhiều điều.", "Khó khăn là cơ hội để mình mạnh mẽ hơn.", "Nụ cười hôm nay làm đẹp cả ngày của người xung quanh.", "Kiên trì là chìa khóa mở mọi cánh cửa.", "Làm gương tốt hơn nói điều hay.", "Đường dài mới biết ngựa hay, ở lâu mới biết lòng người.", "Chọn niềm vui, bắt đầu một ngày mới thật nhẹ nhàng.", "Việc gì khó, chia nhỏ ra thì sẽ dễ.", "Trên đời không có việc gì khó, chỉ sợ lòng không bền.", "Đồng tiền là của một đời, nhưng uy tín là của cả cuộc đời.", "Trồng người là việc trăm năm, trồng cây là việc mười năm.", "Mưa dầm thấm lâu.", "Có thực mới vực được đạo.", "Cẩn tắc vô áy náy.", "Dĩ hòa vi quý.", "Đừng so sánh mình với người khác, hãy so với chính mình hôm qua.", "Công việc hoàn thành tốt là món quà cho chính mình.", "Nhà sạch thì mát, bát sạch ngon cơm.", "Ngày mới, hy vọng mới, cố gắng mới."];
+/* ---------- Đồng hồ + lời chào ---------- */
+function greet(h){return h<5?"Khuya rồi, nhớ nghỉ ngơi":h<11?"Chào buổi sáng":h<13?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"}
+function tick(){
+  const n=new Date(),h=n.getHours();
+  $("clock").textContent=`${p2(h)}:${p2(n.getMinutes())}:${p2(n.getSeconds())}`;
+  $("hello").textContent=`${greet(h)}, ${CFG.name}! 👋`;
+  $("sub").textContent=CFG.title;
+  const d=n.getDate(),m=n.getMonth()+1,y=n.getFullYear(),L=lunar(d,m,y);
+  $("solar").textContent=`${TH[n.getDay()]}, ${p2(d)}/${p2(m)}/${y}`;
+  $("lunar").textContent=`${L.d}/${L.m}${L.leap?" (nhuận)":""}/${L.y} (${yearCC(L.y)})`;
+  $("dcc").textContent=dayCC(jd(d,m,y));
+  $("ycc").textContent=yearCC(L.y);
+}
+function quote(){const n=new Date(),i=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)%QUOTES.length;$("qt").textContent="💡 "+QUOTES[i]}
+quote();setInterval(quote,60000);
+setInterval(tick,1000);tick();
 
-    lucide.createIcons();
-  </script>
+/* ---------- Lịch tháng (dương + âm) ---------- */
+let vy=new Date().getFullYear(),vm=new Date().getMonth();
+function cal(){
+  $("mt").textContent=`Tháng ${vm+1}/${vy}`;
+  let h=["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="d">${x}</div>`).join("");
+  const first=(new Date(vy,vm,1).getDay()+6)%7,days=new Date(vy,vm+1,0).getDate(),t=new Date();
+  for(let i=0;i<first;i++)h+="<div></div>";
+  for(let d=1;d<=days;d++){
+    const L=lunar(d,vm+1,vy),wd=new Date(vy,vm,d).getDay();
+    const cls=["c",wd==0?"sun":"",L.d==1?"m1":"",(d==t.getDate()&&vm==t.getMonth()&&vy==t.getFullYear())?"today":""].join(" ");
+    h+=`<div class="${cls}">${d}<small>${L.d==1?L.d+"/"+L.m:L.d}</small></div>`;
+  }
+  $("grid").innerHTML=h;
+}
+$("pm").onclick=()=>{vm--;if(vm<0){vm=11;vy--}cal()};
+$("nm").onclick=()=>{vm++;if(vm>11){vm=0;vy++}cal()};
+cal();
+
+/* ---------- Nút tròn ---------- */
+const url=s=>`https://docs.google.com/spreadsheets/d/${s.id}/edit${s.gid?`#gid=${s.gid}`:""}`;
+$("btns").innerHTML=SHEETS.map(s=>`<a class="rb" href="${url(s)}" target="_blank" rel="noopener"><i>${s.icon}</i><span><b>${s.name}</b><small>Mở liên kết ↗</small></span></a>`).join("");
+
+/* ---------- Số liệu trọng tâm (thời gian thực) ---------- */
+function csv(t){const r=[];let row=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch=='"')q=true;else if(ch==",")row.push(c),c="";
+    else if(ch=="\n"){row.push(c);r.push(row);row=[];c=""}else if(ch!="\r")c+=ch}
+  if(c!==""||row.length){row.push(c);r.push(row)}return r}
+const esc=s=>String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+const nz=s=>(s||"").replace(/\s+/g," ").trim(), nm=s=>nz(s).toLowerCase();
+const isNum=v=>/^[-+]?[\d.,]+\s*%?$/.test(v)||/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(v);
+function pick(rows,k){const t=nm(k.l);
+  for(let r=0;r<rows.length;r++)for(let c=0;c<rows[r].length;c++){const w=nm(rows[r][c]);
+    if(!(k.sw?w.startsWith(t):w===t))continue;
+    let v=null;
+    if(k.d==="self")return nz(rows[r][c]).replace(/^▶\s*/,"");
+    if(k.d==="join")return rows[r].slice(c+1).map(nz).filter(Boolean).join(" ");
+    if(k.d==="right")v=rows[r].slice(c+1).map(nz).filter(Boolean)[0]??null;
+    else for(let i=1;i<=3&&v==null;i++){const x=nz((rows[r+i]||[])[c]);if(x)v=x}
+    if(v!=null&&(k.txt||isNum(v)))return v}
+  return null}
+const pn=v=>parseFloat(String(v).replace(/\./g,"").replace(",","."));
+function data(rows,k){
+  if(k.row){const r=rows.find(x=>nm(x[1])===nm(k.row));return r&&nz(r[k.c])?[nz(r[k.c])]:null}
+  if(k.ext){const rx=new RegExp(k.rx);let best=null;
+    rows.forEach(r=>{if(!rx.test(nz(r[k.nc])))return;const n=pn(r[k.c]);if(isNaN(n))return;
+      if(!best||(k.ext==="max"?n>best.n:n<best.n))best={n,v:nz(r[k.c]),s:nz(r[k.nc])}});
+    return best?[best.v,best.s]:null}
+  if(k.agg){const rx=new RegExp(k.rx),a=[];
+    rows.forEach(r=>{if(!rx.test(nz(r[0])))return;if(k.ex&&k.ex.includes(nz(r[k.fc])))return;const n=pn(r[k.c]);if(!isNaN(n))a.push(n)});
+    return a.length?[String(k.agg==="max"?Math.max(...a):Math.min(...a))]:null}
+  const v=pick(rows,k);if(v==null)return null;
+  if(k.re){const m=v.match(new RegExp(k.re));return m?[m[1]]:null}
+  return [v]}
+function tile(k,d){
+  const n=pn(d[0]);
+  const bar=k.pct&&!isNaN(n)?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,n))}%"></i></div>`:"";
+  return `<div class="kt ${k.risk&&/cao/i.test(d[0])?"bad":""}"><small>${esc(k.t)}</small><b>${esc(d[0])}</b>${d[1]?`<u>${esc(d[1])}</u>`:""}${bar}</div>`}
+function bars(rs,k){
+  const l=rs.filter(r=>nz(r[k.nc]));
+  if(!l.length)return"";
+  return `<div class="bl"><h3>${esc(k.t)}</h3>${l.map(r=>{const v=nz(r[k.c])||"-",n=pn(v)||0;
+    return `<div class="br"><span>${esc(nz(r[k.nc]))}</span><div class="bar"><i style="width:${Math.min(100,n)}%"></i></div><em>${esc(v==="-"?"0%":v)}</em></div>`}).join("")}</div>`}
+function topList(rs,k){
+  const l=rs.filter(r=>nz(r[k.nc]));
+  if(!l.length)return"";
+  return `<div class="bl"><h3>${esc(k.t)}</h3>${l.map(r=>`<div class="tp"><b>${esc(nz(r[0]))}</b><span>${esc(nz(r[k.nc]))}</span><em>${esc(nz(r[k.c]))} điểm</em></div>`).join("")}</div>`}
+function box(s,i){return `<div class="card"><div class="dh"><b>${s.icon} ${esc(s.name)}</b><a href="${url(s)}" target="_blank" rel="noopener">Mở liên kết ↗</a></div><div id="t${i}"><div class="err">Đang tải…</div></div></div>`}
+$("data").innerHTML=SHEETS.map(box).join("");
+async function load(s,i){
+  const el=$("t"+i),cache={},B=`https://docs.google.com/spreadsheets/d/${s.id}/`;
+  const get=g=>cache[g]||(cache[g]=(async()=>{
+    const q=`gid=${g}&_=${Date.now()}`;
+    // Ưu tiên bản "Phát hành lên web"; nếu chưa phát hành thì dùng gviz
+    for(const u of [`${B}pub?single=true&output=csv&${q}`,`${B}gviz/tq?tqx=out:csv&headers=0&${q}`]){
+      try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const t=await r.text();if(t&&t.trim()[0]!=="<")return csv(t)}catch(e){}}
+    throw 0})());
+  // Đọc từng dòng riêng: gviz chỉ mất số khi một cột lẫn chữ và số, đọc 1 dòng thì không bị
+  const getRow=(g,r)=>{const key=g+"|"+r;return cache[key]||(cache[key]=(async()=>{
+    try{const t=await(await fetch(`${B}gviz/tq?tqx=out:csv&headers=0&gid=${g}&range=A${r}:Z${r}&_=${Date.now()}`,{cache:"no-store"})).text();
+      if(t.trim()[0]==="<")return[];const x=csv(t).filter(a=>a.some(c=>nz(c)));return x.length?x[x.length-1]:[]}catch(e){return[]}})())};
+  let tl="",bl="",nt="";
+  for(const k of s.k){
+    const g=k.g||s.gid;let d=null;
+    try{
+      if(k.bars&&!k.rows){const rows=await get(g);
+        bl+=bars(rows.filter(r=>/^\d+$/.test(nz(r[0]))&&nz(r[k.nc])&&(!k.need||nz(r[k.need]))),k);continue}
+      if(k.rows){const rs=await Promise.all(k.rows.map(r=>getRow(g,r)));bl+=k.top?topList(rs,k):bars(rs,k);continue}
+      if(k.at){const r=await getRow(g,k.at[0]);
+        if(k.jn!=null){const v=r.slice(k.jn).map(nz).filter(Boolean).join(" ");d=v?[v]:null}
+        else if(k.at.length>1){const v=nz(r[k.at[1]]);d=v?[v]:null}
+        else{const c=r.map(nz).find(x=>nm(x).startsWith(nm(k.l)));if(c){const m=k.re?c.match(new RegExp(k.re)):[0,c];d=m?[m[1]]:null}}}
+      if(!d){try{d=data(await get(g),k)}catch(e){}}
+    }catch(e){}
+    if(!d){if(!k.note)tl+=tile(k,["—"]);continue}
+    if(k.note)nt+=`<div class="nt">${esc(d[0])}</div>`;else tl+=tile(k,d);
+  }
+  el.innerHTML=(tl?`<div class="kp">${tl}</div>`:"")+bl+nt;
+  return !!(bl||nt||tl.replace(/<b>—<\/b>/g,"").includes("<b>"));
+}
+async function loadAll(){
+  const r=await Promise.all(SHEETS.map(load));
+  const ok=r.filter(Boolean).length,n=new Date();
+  $("stat").innerHTML=`<span class="ok ${ok?"":"bad"}"></span>${ok}/${SHEETS.length} bảng · ${p2(n.getHours())}:${p2(n.getMinutes())}:${p2(n.getSeconds())}`;
+}
+$("rf").onclick=loadAll;
+loadAll();setInterval(loadAll,CFG.refreshSec*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});
+})();
+</script>
 </body>
 </html>
